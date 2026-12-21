@@ -1,0 +1,6 @@
+{
+  "name": "Graft",
+  "description": "A customizable web component catalog with live preview, code editor, themes, and instant copy-paste output across Tailwind CSS, Vanilla CSS, HTML, React, Vue, and Svelte.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

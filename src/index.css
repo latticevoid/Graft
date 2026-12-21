@@ -1,0 +1,1035 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Graft Design Tokens — 6 Curated Themes (Copy-Paste Ready)
+   Every surface, ink, hairline, and accent obeys WCAG AA contrast.
+   ========================================================================== */
+
+:root,
+[data-theme="paper"] {
+  --bg-canvas: #f2ede4;
+  --bg-surface: #faf7f2;
+  --bg-subtle: #e9e3d8;
+  --bg-inset: #dfd8cb;
+  --ink-primary: #18161c;
+  --ink-secondary: #4a4640;
+  --ink-muted: #6f6a61;
+  --border-hairline: rgba(24, 22, 28, 0.11);
+  --border-strong: rgba(24, 22, 28, 0.22);
+  --accent: #b5382a;
+  --accent-hover: #972d21;
+  --accent-soft: rgba(181, 56, 42, 0.09);
+  --accent-ink: #fdfbf7;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-panel: 14px;
+  --radius-control: 8px;
+  --shadow-stage: 0 1px 3px rgba(24, 22, 28, 0.05);
+  --theme-is-dark: 0;
+}
+
+[data-theme="carbon"] {
+  --bg-canvas: #101114;
+  --bg-surface: #17191d;
+  --bg-subtle: #1f2228;
+  --bg-inset: #272b33;
+  --ink-primary: #f4f4f6;
+  --ink-secondary: #b9bcc6;
+  --ink-muted: #8b8f9c;
+  --border-hairline: rgba(244, 244, 246, 0.11);
+  --border-strong: rgba(244, 244, 246, 0.24);
+  --accent: #e5a93c;
+  --accent-hover: #f0bc5e;
+  --accent-soft: rgba(229, 169, 60, 0.14);
+  --accent-ink: #14120c;
+  --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-panel: 12px;
+  --radius-control: 6px;
+  --shadow-stage: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --theme-is-dark: 1;
+}
+
+[data-theme="botanical"] {
+  --bg-canvas: #f3f6f4;
+  --bg-surface: #fbfcfb;
+  --bg-subtle: #e7ede9;
+  --bg-inset: #dae3dd;
+  --ink-primary: #14241e;
+  --ink-secondary: #385148;
+  --ink-muted: #5a7268;
+  --border-hairline: rgba(20, 36, 30, 0.12);
+  --border-strong: rgba(20, 36, 30, 0.24);
+  --accent: #145b48;
+  --accent-hover: #0e4637;
+  --accent-soft: rgba(20, 91, 72, 0.1);
+  --accent-ink: #ffffff;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-panel: 14px;
+  --radius-control: 8px;
+  --shadow-stage: 0 1px 2px rgba(20, 36, 30, 0.05);
+  --theme-is-dark: 0;
+}
+
+[data-theme="blueprint"] {
+  --bg-canvas: #f1f4fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e4eaf4;
+  --bg-inset: #d7e0ef;
+  --ink-primary: #10203a;
+  --ink-secondary: #354c72;
+  --ink-muted: #586e91;
+  --border-hairline: rgba(16, 32, 58, 0.13);
+  --border-strong: rgba(16, 32, 58, 0.28);
+  --accent: #1e4fb3;
+  --accent-hover: #173f92;
+  --accent-soft: rgba(30, 79, 179, 0.1);
+  --accent-ink: #ffffff;
+  --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-panel: 6px;
+  --radius-control: 4px;
+  --shadow-stage: none;
+  --theme-is-dark: 0;
+}
+
+[data-theme="ochre"] {
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #fdfcf9;
+  --bg-subtle: #eeebe3;
+  --bg-inset: #e3dfd4;
+  --ink-primary: #1d1c19;
+  --ink-secondary: #4e4b43;
+  --ink-muted: #6f6a60;
+  --border-hairline: rgba(29, 28, 25, 0.12);
+  --border-strong: rgba(29, 28, 25, 0.25);
+  --accent: #8f5c0d;
+  --accent-hover: #734909;
+  --accent-soft: rgba(143, 92, 13, 0.1);
+  --accent-ink: #ffffff;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-panel: 10px;
+  --radius-control: 6px;
+  --shadow-stage: 0 1px 2px rgba(29, 28, 25, 0.04);
+  --theme-is-dark: 0;
+}
+
+[data-theme="midnight"] {
+  --bg-canvas: #0d121d;
+  --bg-surface: #141b2b;
+  --bg-subtle: #1b2438;
+  --bg-inset: #232f48;
+  --ink-primary: #edf1f8;
+  --ink-secondary: #aeb8cc;
+  --ink-muted: #7f8ca7;
+  --border-hairline: rgba(237, 241, 248, 0.11);
+  --border-strong: rgba(237, 241, 248, 0.24);
+  --accent: #6aa2f8;
+  --accent-hover: #8bb7fa;
+  --accent-soft: rgba(106, 162, 248, 0.14);
+  --accent-ink: #0b111c;
+  --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-panel: 14px;
+  --radius-control: 8px;
+  --shadow-stage: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --theme-is-dark: 1;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  [data-theme="carbon"] body,
+  [data-theme="midnight"] body {
+    letter-spacing: 0.008em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile fine-paper grain overlay matching handmade editorial paper */
+.paper-grain {
+  position: relative;
+}
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.font-script {
+  font-family: "Parisienne", "Fraunces", Georgia, cursive;
+}
+
+/* Signature ink-reveal sweep for the hero headline.
+   Content stays fully visible at rest; animation only adds subtle motion so a
+   paused/disabled animation can never blank the page. */
+@keyframes ink-reveal {
+  from {
+    transform: translateY(14px);
+    opacity: 0.55;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-ink-line-1 {
+  animation: ink-reveal 700ms var(--ease-out-craft);
+}
+
+.hero-ink-line-2 {
+  animation: ink-reveal 700ms var(--ease-out-craft) 120ms;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom hairline scrollbars for editor & catalog */
+.clean-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Subtle drafting grid backdrop for preview stage */
+.stage-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-hairline) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.stage-checker-bg {
+  background-color: #f3f4f6;
+  background-image:
+    linear-gradient(45deg, rgba(15, 23, 42, 0.06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(15, 23, 42, 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(15, 23, 42, 0.06) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(15, 23, 42, 0.06) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Custom range sliders matching theme tokens */
+input[type="range"].specimen-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--bg-inset);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="range"].specimen-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  transition: transform 160ms var(--ease-spring-craft);
+}
+
+input[type="range"].specimen-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].specimen-range::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+input[type="range"].specimen-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--border-strong);
+  transition: transform 160ms var(--ease-spring-craft);
+}
+
+/* Custom color picker: hue slider with rainbow track */
+input[type="range"].graft-hue-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #ff0000 0%,
+    #ffff00 17%,
+    #00ff00 33%,
+    #00ffff 50%,
+    #0000ff 67%,
+    #ff00ff 83%,
+    #ff0000 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  outline: none;
+}
+
+input[type="range"].graft-hue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: hsl(var(--hue, 0) 100% 50%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.28);
+  cursor: grab;
+  transition: transform 140ms var(--ease-spring-craft);
+}
+
+input[type="range"].graft-hue-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].graft-hue-slider::-webkit-slider-thumb:active {
+  transform: scale(0.96);
+  cursor: grabbing;
+}
+
+input[type="range"].graft-hue-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: hsl(var(--hue, 0) 100% 50%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.28);
+  cursor: grab;
+}
+
+.color-picker-panel {
+  animation: color-picker-in 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: top right;
+}
+
+.color-picker-panel[data-placement="top"] {
+  transform-origin: bottom right;
+}
+
+@keyframes color-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   Graft Tactile Motion System (Snappy Deceleration + Subtle Spring Overshoot)
+   Inspired by physical letterpress proofs, ink stamps, and drafting tools.
+   ========================================================================== */
+:root {
+  --ease-out-craft: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring-craft: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-ink-craft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press-craft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Immediate tactile click detent on interactive buttons and controls */
+.tactile-press {
+  transition:
+    transform 160ms var(--ease-out-craft),
+    background-color 180ms var(--ease-out-craft),
+    border-color 180ms var(--ease-out-craft),
+    color 180ms var(--ease-out-craft),
+    box-shadow 220ms var(--ease-out-craft),
+    opacity 160ms var(--ease-out-craft);
+}
+.tactile-press:active {
+  transform: scale(0.96);
+  transition-duration: 70ms;
+}
+
+/* Editorial hairline underline draw for navigation links */
+.nav-ink-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 4px;
+}
+.nav-ink-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms var(--ease-out-craft);
+}
+.nav-ink-link:hover::after,
+.nav-ink-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Brand mark gentle detent spin on hover */
+.graft-brand-mark {
+  transition: transform 380ms var(--ease-spring-craft);
+}
+.group\/brand:hover .graft-brand-mark {
+  transform: rotate(-14deg) scale(1.06);
+}
+.group\/brand:active .graft-brand-mark {
+  transform: rotate(-20deg) scale(0.95);
+  transition-duration: 80ms;
+}
+
+/* Theme toggle icon morph */
+@keyframes theme-icon-pop {
+  0% { transform: rotate(-70deg) scale(0.55); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+.theme-icon-swap {
+  animation: theme-icon-pop 340ms var(--ease-spring-craft) forwards;
+}
+
+/* Invert control icon: springy half-turn shared across every invert button */
+@keyframes invert-icon-turn {
+  0% {
+    transform: rotate(-180deg) scale(0.55);
+    opacity: 0.35;
+  }
+  58% {
+    transform: rotate(14deg) scale(1.12);
+    opacity: 1;
+  }
+  80% {
+    transform: rotate(-5deg) scale(0.98);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+.invert-icon-swap {
+  animation: invert-icon-turn 520ms var(--ease-spring-craft) both;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Hand-drawn calligraphic pen stroke under hero "copy." */
+@keyframes stroke-draw {
+  from {
+    stroke-dashoffset: 160;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hero-pen-underline {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 0;
+  animation: stroke-draw 600ms var(--ease-ink-craft);
+}
+
+/* Staggered hero fade-settle entrance (transform-only so content is never hidden) */
+@keyframes hero-settle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.hero-fade-1 {
+  animation: hero-settle 560ms var(--ease-out-craft) 60ms;
+}
+.hero-fade-2 {
+  animation: hero-settle 620ms var(--ease-out-craft) 200ms;
+}
+.hero-fade-3 {
+  animation: hero-settle 620ms var(--ease-out-craft) 280ms;
+}
+.hero-tile-in {
+  animation: hero-settle 540ms var(--ease-out-craft) var(--tile-delay, 400ms);
+}
+
+/* Replay icon spin on click */
+@keyframes spin-once {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+.spin-replay {
+  animation: spin-once 520ms var(--ease-out-craft);
+}
+
+/* CopyableFrame cursor spotlight + letterpress registration corner ticks */
+.craft-frame {
+  --mx: 50%;
+  --my: 50%;
+  transition:
+    border-color 240ms var(--ease-out-craft),
+    box-shadow 280ms var(--ease-out-craft),
+    transform 260ms var(--ease-out-craft);
+}
+.craft-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 280ms var(--ease-out-craft);
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent 65%
+  );
+}
+.craft-frame:hover {
+  border-color: var(--border-strong);
+  box-shadow:
+    0 12px 28px -16px color-mix(in srgb, var(--ink-primary) 16%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--ink-primary) 6%, transparent);
+}
+.craft-frame:hover::before {
+  opacity: 1;
+}
+
+/* Fine printer's registration corner marks appearing quietly on card hover */
+.reg-tick {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  border-color: var(--accent);
+  transition:
+    opacity 240ms var(--ease-out-craft),
+    transform 300ms var(--ease-spring-craft);
+}
+.reg-tl {
+  top: 7px;
+  left: 7px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+  transform: translate(3px, 3px);
+}
+.reg-bl {
+  bottom: 7px;
+  left: 7px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+  transform: translate(3px, -3px);
+}
+.reg-br {
+  bottom: 7px;
+  right: 7px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+  transform: translate(-3px, -3px);
+}
+.craft-frame:hover .reg-tick {
+  opacity: 0.72;
+  transform: translate(0, 0);
+}
+
+/* Copy button vertical text/icon morph with spring checkmark */
+.copy-morph {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+}
+.copy-morph-layer {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    transform 240ms var(--ease-out-craft),
+    opacity 180ms var(--ease-out-craft);
+}
+.copy-morph[data-copied="false"] .copy-morph-done {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+.copy-morph[data-copied="true"] .copy-morph-idle {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+@keyframes check-pop {
+  0% { transform: scale(0.45) rotate(-18deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.copy-morph[data-copied="true"] .copy-morph-done svg {
+  animation: check-pop 320ms var(--ease-spring-craft) forwards;
+}
+
+/* Ink stamp ring burst on copy */
+@keyframes stamp-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+.copy-stamp-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+  animation: stamp-ring 460ms var(--ease-out-craft) forwards;
+}
+
+/* Scroll reveal settle — content is visible by default; only a small offset
+   eases away once in view so stalled observers can never hide the page. */
+.craft-reveal {
+  opacity: 1;
+  transform: translateY(14px);
+  transition: transform 640ms var(--ease-out-craft);
+}
+.craft-reveal[data-visible="true"] {
+  transform: translateY(0);
+}
+
+/* Section number hairline draw on reveal */
+.craft-rule-draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 720ms var(--ease-ink-craft) 140ms;
+}
+.craft-reveal[data-visible="true"] .craft-rule-draw {
+  transform: scaleX(1);
+}
+
+/* Framework code shutter switch */
+@keyframes code-shutter {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.code-swap-in {
+  animation: code-shutter 260ms var(--ease-out-craft);
+}
+
+/* Modal backdrop + dialog spring enter */
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-spring-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.craft-backdrop {
+  animation: backdrop-in 200ms var(--ease-out-craft) forwards;
+}
+.craft-modal {
+  animation: modal-spring-in 280ms var(--ease-spring-craft) forwards;
+}
+
+/* Toast spring entrance + hairline decay bar */
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toast-decay {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+.craft-toast {
+  animation: toast-in 320ms var(--ease-spring-craft) forwards;
+}
+.craft-toast-progress {
+  animation: toast-decay 2200ms linear forwards;
+}
+
+/* Hero strip bespoke micro-motion per specimen tile */
+.tile-mark {
+  display: inline-block;
+  transition: transform 280ms var(--ease-spring-craft), color 180ms ease;
+}
+.group\/tile:hover .tile-mark-arrow {
+  transform: translateX(5px);
+}
+.group\/tile:hover .tile-mark-pop {
+  transform: scale(1.1);
+}
+.group\/tile:hover .tile-mark-tabs {
+  transform: scaleX(1.22);
+}
+.group\/tile:hover .tile-mark-tilt {
+  transform: rotate(-7deg) scale(1.06);
+}
+.group\/tile:hover .tile-mark-key {
+  transform: translateY(2px) scale(0.94);
+}
+.group\/tile:hover .tile-mark-gauge {
+  transform: scale(1.08) translateY(-1px);
+}
+
+/* Smooth hairline caption index bar on CopyableFrame hover */
+.caption-accent-line {
+  width: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transition: width 260ms var(--ease-out-craft);
+}
+.craft-figure:hover .caption-accent-line {
+  width: 16px;
+}
+
+/* Smooth accordion disclosure via CSS grid-template-rows */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 260ms var(--ease-out-craft),
+    opacity 200ms var(--ease-out-craft);
+}
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Seamless In-Page Hover-to-Edit & Stacked Live Effects
+   Default state has ZERO chrome—controls appear only when inspecting/hovering.
+   ========================================================================== */
+.live-inspect {
+  position: relative;
+}
+
+.inspect-outline {
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed transparent;
+  border-radius: calc(var(--radius-panel) + 2px);
+  pointer-events: none;
+  z-index: 15;
+  transition:
+    border-color 200ms var(--ease-out-craft),
+    background-color 200ms var(--ease-out-craft),
+    box-shadow 220ms var(--ease-out-craft);
+}
+
+.live-inspect:hover > .inspect-outline,
+.live-inspect:focus-within > .inspect-outline {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 3%, transparent);
+}
+
+.inspect-toolbar {
+  position: absolute;
+  top: -18px;
+  right: 4px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background-color: var(--bg-canvas);
+  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--ink-primary) 22%, transparent);
+  opacity: 0;
+  transform: translateY(5px) scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out-craft),
+    transform 220ms var(--ease-spring-craft);
+}
+
+.live-inspect:hover > .inspect-toolbar,
+.live-inspect:focus-within > .inspect-toolbar,
+.live-inspect[data-force-toolbar="true"] > .inspect-toolbar {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Invisible hover bridge so moving mouse from element up onto floating toolbar stays hovered */
+.inspect-toolbar::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 100%;
+  height: 16px;
+}
+
+@media (hover: none) {
+  .inspect-toolbar {
+    opacity: 0.94;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+}
+
+/* Brief vermilion confirmation ring after returning from saving an edit */
+@keyframes saved-ring-flash {
+  0% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 42%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
+  55% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 4%, transparent);
+  }
+  100% {
+    border-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+    background-color: transparent;
+  }
+}
+
+.live-saved-flash > .inspect-outline {
+  border-style: solid;
+  border-width: 1.5px;
+  animation: saved-ring-flash 1500ms var(--ease-out-craft) forwards;
+}
+
+@keyframes search-hit-flash {
+  0% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  65% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent);
+    background-color: color-mix(in srgb, var(--accent) 5%, transparent);
+  }
+  100% {
+    border-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+    background-color: transparent;
+  }
+}
+
+.search-hit-flash > .inspect-outline {
+  border-style: solid;
+  border-width: 1.5px;
+  animation: search-hit-flash 1800ms var(--ease-out-craft) forwards;
+}
+
+/* Live stackable effects rendered directly inside homepage elements */
+.live-fx-glass {
+  backdrop-filter: blur(var(--fx-blur, 12px));
+  -webkit-backdrop-filter: blur(var(--fx-blur, 12px));
+}
+.live-fx-lift {
+  transition: transform 200ms var(--ease-out-craft), box-shadow 220ms ease;
+}
+.live-fx-lift:hover {
+  transform: translateY(var(--fx-lift-y, -4px));
+}
+.live-fx-tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.live-fx-duotone {
+  filter: var(--fx-filter, saturate(1.1) contrast(1.06));
+}
+@keyframes live-fx-pulse-kf {
+  0%, 100% { border-color: var(--fx-border, var(--border-strong)); }
+  50% { border-color: var(--fx-accent, var(--accent)); }
+}
+.live-fx-pulse {
+  animation: live-fx-pulse-kf var(--fx-pulse-dur, 2.6s) ease-in-out infinite;
+}
+.live-fx-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  opacity: var(--fx-grain-opacity, 0.08);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes live-fx-shimmer-kf {
+  0% { background-position: 180% 0; }
+  100% { background-position: -120% 0; }
+}
+.live-fx-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, var(--fx-shimmer-alpha, 0.24)) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: live-fx-shimmer-kf var(--fx-shimmer-dur, 3.2s) ease-in-out infinite;
+}
+
+/* FreeDraw overlay on saved live components */
+.sp-freedraw {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sp-freedraw svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sp-fd-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: pre;
+  line-height: 1.15;
+  font-weight: 600;
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+/* Circular reveal for global theme inversion (View Transitions API) */
+@keyframes invert-theme-reveal {
+  from {
+    clip-path: circle(
+      0px at var(--invert-origin-x, 50%) var(--invert-origin-y, 50%)
+    );
+  }
+  to {
+    clip-path: circle(
+      var(--invert-reveal-radius, 150vmax) at var(--invert-origin-x, 50%)
+        var(--invert-origin-y, 50%)
+    );
+  }
+}
+html[data-invert-transition="true"]::view-transition-group(root),
+html[data-invert-transition="true"]::view-transition-old(root),
+html[data-invert-transition="true"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-invert-transition="true"]::view-transition-old(root) {
+  z-index: 1;
+}
+html[data-invert-transition="true"]::view-transition-new(root) {
+  z-index: 2;
+  animation: invert-theme-reveal 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .craft-reveal,
+  .hero-fade-1,
+  .hero-fade-2,
+  .hero-fade-3,
+  .hero-tile-in,
+  .hero-ink-line-2 {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .craft-rule-draw {
+    transform: scaleX(1) !important;
+  }
+  .hero-pen-underline {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
